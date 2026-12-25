@@ -279,6 +279,41 @@ body:not(.locked) .hero.cinematic .photo-wrap{animation:arch-enter 1.25s .2s cub
  .nav .nav-inner{width:calc(100% - 12px)}
  .nav .navlinks a{font-size:.73rem;letter-spacing:0;padding-inline:1px}
 }
+
+/* Highlight the opening invitation button, without flashing or changing layout. */
+.cover.cinematic .cover-inner #open {
+  min-height: 48px;
+  background: #f6d58e;
+  border: 2px solid #fff0c0;
+  color: #2e1714;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px #e8b95b66, 0 0 22px #f4c96a7a, 0 9px 30px #16050655;
+  animation: cinema-enter .95s cubic-bezier(.2,.72,.17,1) both,
+             invitation-button-glow 1.9s ease-in-out calc(var(--i,0)*100ms + 1110ms) infinite;
+  animation-delay: calc(var(--i,0)*100ms + 160ms), calc(var(--i,0)*100ms + 1110ms);
+}
+.cover.cinematic .cover-inner #open:hover {
+  background: #ffe6ad;
+}
+.cover.cinematic .cover-inner #open:focus-visible {
+  outline: 3px solid #fff4d6;
+  outline-offset: 6px;
+}
+@keyframes invitation-button-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 3px #e8b95b66, 0 0 20px #f4c96a75, 0 9px 30px #16050655;
+  }
+  50% {
+    box-shadow: 0 0 0 9px #f5cc6c50, 0 0 38px 8px #ffda8cb0, 0 9px 30px #16050655;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover.cinematic .cover-inner #open {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
 </style>
 </head>
 <body>
